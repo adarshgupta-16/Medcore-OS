@@ -1,0 +1,13 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "java",
+            "name": "Launch Hospital Server",
+            "request": "launch",
+            "mainClass": "com.hospital.Main",
+            "projectName": "hospital-management-system",
+            "vmArgs": "--enable-native-access=ALL-UNNAMED"
+        }
+    ]
+}

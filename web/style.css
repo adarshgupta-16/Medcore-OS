@@ -1,0 +1,896 @@
+/* ==========================================================================
+   MedCore OS - Commercial Healthcare SaaS Platform Stylesheet
+   Multi-Hospital SaaS Architecture & Clinical Command Operating System
+   Typography: Inter (High-Legibility Medical SaaS)
+   Numerical / Metrics: JetBrains Mono (Financial & Clinical Readouts)
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap');
+
+:root {
+  /* Clinical Ivory & Deep Medical Cobalt (Light Mode) */
+  --bg-main: #f3f6fb;        /* Crisp clinical alabaster canvas */
+  --bg-card: #ffffff;        /* Pure elevated white panels */
+  --bg-subtle: #edf2f8;      /* Clean slate surface tint */
+  --bg-sidebar: #0b1220;     /* Deep architectural navy sidebar */
+  --bg-sidebar-hover: #172338;
+  --bg-sidebar-active: #0284c7;
+  --border-color: #d6e1ee;   /* High-definition hairline border */
+  --border-focus: #0284c7;   /* Cobalt active ring */
+  --text-main: #0b1324;      /* High-contrast deep ink */
+  --text-secondary: #1e293b; /* Slate 800 */
+  --text-muted: #475569;     /* Legible slate 600 */
+  --brand-sky: #0284c7;      /* Medical Cobalt */
+  --brand-teal: #0d9488;     /* Surgical Teal */
+  --brand-emerald: #059669;  /* Normal / Stable Green */
+  --brand-rose: #e11d48;     /* Critical Alert Rose */
+  --brand-amber: #d97706;    /* Emergent Amber */
+  --brand-purple: #7c3aed;   /* Enterprise Violet */
+  --shadow-card: 0 2px 10px -2px rgba(15, 23, 42, 0.05), 0 1px 3px 0 rgba(15, 23, 42, 0.04);
+  --shadow-card-hover: 0 10px 22px -6px rgba(2, 132, 199, 0.14), 0 4px 10px -4px rgba(15, 23, 42, 0.08);
+  --shadow-modal: 0 24px 48px -12px rgba(15, 23, 42, 0.22);
+  --sidebar-width: 260px;
+}
+
+body.dark {
+  color-scheme: dark;
+  /* Surgical Command Midnight (Dark Mode) */
+  --bg-main: #060b16;        /* Deep obsidian midnight canvas */
+  --bg-card: #0e1729;        /* Elevated surgical navy panels */
+  --bg-subtle: #152238;      /* Distinct slate-blue input/section fills */
+  --bg-sidebar: #050a14;     /* Ultra-deep obsidian sidebar */
+  --bg-sidebar-hover: #111d33;
+  --bg-sidebar-active: #0284c7;
+  --border-color: #23324d;   /* Luminous slate-blue border contrast */
+  --border-focus: #38bdf8;
+  --text-main: #f8fafc;      /* Crisp pure white */
+  --text-secondary: #e2e8f0; /* High-contrast slate 200 */
+  --text-muted: #94a3b8;     /* Readable slate 400 */
+  --brand-sky: #38bdf8;
+  --brand-teal: #2dd4bf;
+  --brand-emerald: #34d399;
+  --brand-rose: #fb7185;
+  --brand-amber: #fbbf24;
+  --brand-purple: #a78bfa;
+  --shadow-card: inset 0 1px 0 rgba(255, 255, 255, 0.04), 0 8px 20px -8px rgba(0, 0, 0, 0.55);
+  --shadow-card-hover: inset 0 1px 0 rgba(56, 189, 248, 0.14), 0 12px 28px -8px rgba(0, 0, 0, 0.7);
+  --shadow-modal: 0 28px 56px -12px rgba(0, 0, 0, 0.82);
+}
+
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 1024px) {
+  html {
+    font-size: 14.5px;
+  }
+}
+
+html, body {
+  font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  letter-spacing: -0.011em;
+  line-height: 1.5;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.15s ease, color 0.15s ease;
+  overflow-x: clip;
+}
+
+/* Typography hierarchy */
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+.font-mono, .code-text {
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace !important;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Global Surface, Input & Contrast System */
+.medcore-topbar {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 1px 6px rgba(15, 23, 42, 0.04);
+}
+body.dark .medcore-topbar {
+  background-color: rgba(8, 14, 27, 0.92);
+  border-bottom: 1px solid var(--border-color);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+}
+
+main .rounded-2xl.bg-white,
+.modal-content-animated.bg-white:not(#printableInvoiceContent):not(#printableLabContent):not(#printableDischargeContent):not(#printableAuditContent) {
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+body.dark main .rounded-2xl.dark\:bg-slate-900,
+body.dark .modal-content-animated.dark\:bg-slate-900 {
+  background-color: var(--bg-card);
+  border-color: var(--border-color);
+  box-shadow: var(--shadow-card);
+}
+
+.kpi-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.16s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.16s ease, border-color 0.16s ease;
+}
+.kpi-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* Legibility boost for muted captions/labels without affecting paper-white print modals or dark sidebar */
+body.dark main .text-slate-500:not([class*="dark:text-"]),
+body.dark .modal-content-animated.dark\:bg-slate-900 .text-slate-500:not([class*="dark:text-"]) {
+  color: #9fb0c7;
+}
+body.dark main .text-slate-400:not([class*="dark:text-"]):not(.bg-slate-950 *),
+body.dark .modal-content-animated.dark\:bg-slate-900 .text-slate-400:not([class*="dark:text-"]) {
+  color: #cbd5e1;
+}
+body.dark ::placeholder {
+  color: #7c90ad;
+}
+body:not(.dark) main .bg-white .text-slate-400:not([class*="dark:text-"]),
+body:not(.dark) .modal-content-animated.bg-white .text-slate-400:not([class*="dark:text-"]) {
+  color: #64748b;
+}
+
+/* Crisp Inputs, Selects & Focus States */
+input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+select,
+textarea {
+  border-color: var(--border-color);
+}
+body.dark input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not(.bg-transparent),
+body.dark select:not(.bg-transparent),
+body.dark textarea:not(.bg-transparent) {
+  background-color: #111d34;
+  border-color: #293b5c;
+  color: #f8fafc;
+}
+body.dark select option,
+body.dark select optgroup {
+  background-color: #0e1729;
+  color: #f8fafc;
+}
+body:not(.dark) #printableInvoiceContent input,
+body.dark #printableInvoiceContent input {
+  background-color: #ffffff;
+  color: #0f172a;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--border-focus);
+  box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.18);
+}
+
+/* Clinical Telemetry ECG Grid */
+.ecg-monitor-grid {
+  background-color: #040914;
+  background-image:
+    linear-gradient(to right, rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.1) 1px, transparent 1px),
+    linear-gradient(to right, rgba(16, 185, 129, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(16, 185, 129, 0.035) 1px, transparent 1px);
+  background-size: 40px 40px, 40px 40px, 8px 8px, 8px 8px;
+}
+
+.tracking-pill {
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
+/* Micro-Interactions */
+button, a, input, select, textarea {
+  transition: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+/* SaaS App Layout Structure */
+.app-shell {
+  display: flex;
+  min-height: 100vh;
+  width: 100%;
+}
+
+.app-sidebar {
+  width: var(--sidebar-width);
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #0c1425 0%, #070b14 100%);
+  color: #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid rgba(148, 163, 184, 0.12);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  z-index: 45;
+  overflow-x: hidden;
+  transition: width 0.2s cubic-bezier(0.4, 0, 0.2, 1), transform 0.2s ease;
+}
+
+.app-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background-color: var(--bg-main);
+}
+
+/* Sidebar Nav Items */
+.sidebar-category-header {
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #7c90ad;
+  padding: 0.75rem 1rem 0.35rem 1rem;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.85rem;
+  margin: 0.12rem 0.65rem;
+  border-radius: 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #cbd5e1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+  user-select: none;
+  text-decoration: none;
+}
+
+.sidebar-nav-item:hover {
+  background-color: rgba(56, 189, 248, 0.1);
+  color: #ffffff;
+  transform: translateX(2px);
+}
+
+.sidebar-nav-item.active {
+  background: linear-gradient(90deg, #0284c7 0%, #0369a1 100%);
+  color: #ffffff;
+  font-weight: 600;
+  box-shadow: inset 3px 0 0 #38bdf8, 0 4px 14px -2px rgba(2, 132, 199, 0.45);
+}
+
+.sidebar-nav-item .nav-icon {
+  font-size: 1rem;
+  width: 1.25rem;
+  text-align: center;
+  display: inline-block;
+}
+
+.sidebar-nav-item .nav-badge {
+  margin-left: auto;
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.sidebar-nav-item.active .nav-badge {
+  background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Collapsed Sidebar Mode */
+.app-sidebar.collapsed {
+  width: 72px;
+}
+
+.app-sidebar.collapsed .sidebar-text,
+.app-sidebar.collapsed .sidebar-category-header,
+.app-sidebar.collapsed .nav-badge,
+.app-sidebar.collapsed .sidebar-branch-info,
+.app-sidebar.collapsed .user-details {
+  display: none !important;
+}
+
+.app-sidebar.collapsed .sidebar-nav-item {
+  justify-content: center;
+  margin: 0.2rem 0.5rem;
+  padding: 0.65rem 0;
+}
+
+.app-sidebar.collapsed .sidebar-header {
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.85rem 0.5rem;
+}
+
+/* Mobile Off-Canvas Sidebar */
+@media (max-width: 1023px) {
+  .app-sidebar,
+  .app-sidebar.collapsed {
+    width: var(--sidebar-width);
+    position: fixed;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    z-index: 50;
+    transform: translateX(-100%);
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  }
+  .app-sidebar.mobile-open {
+    transform: translateX(0);
+  }
+}
+
+/* Utility Theme Card Classes */
+.theme-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.theme-card:hover {
+  border-color: rgba(2, 132, 199, 0.35);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.theme-subtle {
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-color);
+}
+
+/* Interactive Table Rows */
+tbody tr {
+  transition: background-color 0.12s ease;
+}
+
+tbody tr:hover {
+  background-color: rgba(2, 132, 199, 0.03);
+}
+
+body.dark tbody tr:hover {
+  background-color: rgba(56, 189, 248, 0.05);
+}
+
+/* Animations */
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.88;
+    transform: scale(1.015);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 2.5s infinite ease-in-out;
+}
+
+/* Modal Open Animation */
+@keyframes modalPopIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.97) translateY(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-content-animated {
+  animation: modalPopIn 0.18s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Real-Time ECG Line Animation */
+.ecg-line {
+  stroke-dasharray: 1200;
+  stroke-dashoffset: 1200;
+  animation: ecgLiveMonitor 3.2s linear infinite;
+}
+
+@keyframes ecgLiveMonitor {
+  0% {
+    stroke-dashoffset: 1200;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Scrollbars */
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+body.dark ::-webkit-scrollbar-thumb {
+  background: #374151;
+}
+
+/* Toast Notifications */
+#toastNotification {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 99999;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  transform: translateY(100px);
+  opacity: 0;
+  pointer-events: none;
+}
+#toastNotification.show {
+  transform: translateY(0);
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Command Palette Spotlight */
+.command-item {
+  transition: background-color 0.12s ease, border-color 0.12s ease;
+}
+.command-item:hover, .command-item:focus {
+  background-color: rgba(2, 132, 199, 0.08);
+}
+body.dark .command-item:hover, body.dark .command-item:focus {
+  background-color: rgba(56, 189, 248, 0.12);
+}
+
+/* Bed Status Styling */
+.bed-card-available {
+  border-color: rgba(16, 185, 129, 0.38) !important;
+  border-left: 4px solid #10b981 !important;
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.05) 0%, transparent 100%);
+}
+.bed-card-occupied {
+  border-color: rgba(225, 29, 72, 0.38) !important;
+  border-left: 4px solid #e11d48 !important;
+  background: linear-gradient(180deg, rgba(225, 29, 72, 0.05) 0%, transparent 100%);
+}
+.bed-card-sanitizing {
+  border-color: rgba(245, 158, 11, 0.42) !important;
+  border-left: 4px solid #f59e0b !important;
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.06) 0%, transparent 100%);
+}
+.bed-card-maintenance {
+  border-color: rgba(139, 92, 246, 0.42) !important;
+  border-left: 4px solid #8b5cf6 !important;
+  background: linear-gradient(180deg, rgba(139, 92, 246, 0.06) 0%, transparent 100%);
+}
+
+/* Print Styles for Official Medical Invoices, Lab Reports, Discharges, EMR & Audits */
+@media print {
+  body * {
+    visibility: hidden !important;
+  }
+  #invoicePrintModal,
+  #invoicePrintModal *,
+  #labPrintModal,
+  #labPrintModal *,
+  #dischargePrintModal,
+  #dischargePrintModal *,
+  #auditPrintModal,
+  #auditPrintModal *,
+  #patientChartModal,
+  #patientChartModal * {
+    visibility: visible !important;
+  }
+  #invoicePrintModal,
+  #labPrintModal,
+  #dischargePrintModal,
+  #auditPrintModal,
+  #patientChartModal {
+    position: absolute !important;
+    left: 0 !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    color: black !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    z-index: 99999 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #printableInvoiceContent,
+  #printableLabContent,
+  #printableDischargeContent,
+  #printableAuditContent,
+  #patientChartModal > div {
+    box-shadow: none !important;
+    border: none !important;
+    background: white !important;
+    color: black !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    overflow: visible !important;
+  }
+  #printableInvoiceContent *,
+  #printableLabContent *,
+  #printableDischargeContent *,
+  #printableAuditContent *,
+  #patientChartModal > div * {
+    color: #111827 !important;
+  }
+  #printableInvoiceContent .print-text-muted,
+  #printableLabContent .print-text-muted,
+  #printableDischargeContent .print-text-muted,
+  #printableAuditContent .print-text-muted {
+    color: #4b5563 !important;
+  }
+  #printableInvoiceContent table,
+  #printableInvoiceContent th,
+  #printableInvoiceContent td,
+  #printableLabContent table,
+  #printableLabContent th,
+  #printableLabContent td,
+  #printableDischargeContent table,
+  #printableDischargeContent th,
+  #printableDischargeContent td,
+  #printableAuditContent table,
+  #printableAuditContent th,
+  #printableAuditContent td {
+    border-color: #e5e7eb !important;
+  }
+}
+
+/* ==========================================================================
+   MedCore OS - High-Tech Hospital Clinical Boot Sequence Animation
+   ========================================================================== */
+#clinicalBootOverlay {
+  transition: opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1), transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), filter 0.6s ease;
+}
+
+#clinicalBootOverlay.boot-finished {
+  opacity: 0;
+  transform: scale(1.04);
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+/* Medical Grid Lines Background */
+.boot-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-size: 32px 32px;
+  background-image: 
+    linear-gradient(to right, rgba(14, 165, 233, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(14, 165, 233, 0.05) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 80%);
+  pointer-events: none;
+}
+
+/* ECG SVG Path Animation */
+.ecg-svg-line {
+  stroke-dasharray: 800;
+  stroke-dashoffset: 800;
+  animation: ecgSweep 2.4s ease-in-out infinite;
+}
+
+@keyframes ecgSweep {
+  0% {
+    stroke-dashoffset: 800;
+    opacity: 0.3;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -800;
+    opacity: 0.3;
+  }
+}
+
+/* Laser Scan Line across ECG */
+.ecg-scan-bar {
+  animation: laserScan 2.4s ease-in-out infinite;
+}
+
+@keyframes laserScan {
+  0% {
+    left: 0%;
+    opacity: 0.3;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    left: 100%;
+    opacity: 0.3;
+  }
+}
+
+/* Glowing Pulsing Ring around Medical Cross */
+@keyframes pulseRing {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0.6);
+  }
+  70% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 24px rgba(14, 165, 233, 0);
+  }
+  100% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(14, 165, 233, 0);
+  }
+}
+
+.pulse-badge-ring {
+  animation: pulseRing 2.4s infinite cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+/* Heartbeat Icon Thump */
+@keyframes heartThump {
+  0%, 100% { transform: scale(1); }
+  14% { transform: scale(1.15); }
+  28% { transform: scale(1); }
+  42% { transform: scale(1.12); }
+  70% { transform: scale(1); }
+}
+
+.heart-thump-anim {
+  animation: heartThump 1.2s infinite ease-in-out;
+}
+
+/* ==========================================================================
+   MedCore OS - Enterprise Animated Login Portal
+   ========================================================================== */
+#authScreen {
+  transition: opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1), transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#authScreen.auth-exiting {
+  opacity: 0;
+  transform: scale(1.02);
+  pointer-events: none;
+}
+
+.auth-right-surface {
+  background:
+    radial-gradient(circle at 85% 12%, rgba(2, 132, 199, 0.12), transparent 45%),
+    radial-gradient(circle at 15% 88%, rgba(13, 148, 136, 0.10), transparent 45%),
+    #f1f5fb;
+}
+
+body.dark .auth-right-surface {
+  background:
+    radial-gradient(circle at 85% 12%, rgba(56, 189, 248, 0.13), transparent 45%),
+    radial-gradient(circle at 15% 88%, rgba(45, 212, 191, 0.10), transparent 45%),
+    #070d1b;
+}
+
+.auth-glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(203, 213, 225, 0.85);
+  box-shadow: 0 24px 60px -16px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+body.dark .auth-glass-card {
+  background: rgba(14, 23, 41, 0.84);
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.auth-grid-bg {
+  position: absolute;
+  inset: 0;
+  background-size: 36px 36px;
+  background-image:
+    linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+  mask-image: radial-gradient(ellipse at center, black 45%, transparent 85%);
+  pointer-events: none;
+}
+
+.auth-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+
+.auth-orb-1 {
+  width: 440px;
+  height: 440px;
+  top: -120px;
+  left: -100px;
+  background: rgba(2, 132, 199, 0.24);
+  animation: authOrbFloat 14s ease-in-out infinite alternate;
+}
+
+.auth-orb-2 {
+  width: 380px;
+  height: 380px;
+  bottom: -100px;
+  right: -80px;
+  background: rgba(13, 148, 136, 0.20);
+  animation: authOrbFloat 18s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes authOrbFloat {
+  0% { transform: translate3d(0, 0, 0) scale(1); }
+  100% { transform: translate3d(28px, 20px, 0) scale(1.08); }
+}
+
+.auth-scanline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), transparent);
+  animation: authScanMove 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes authScanMove {
+  0% { transform: translateY(-10vh); opacity: 0; }
+  15% { opacity: 0.7; }
+  85% { opacity: 0.7; }
+  100% { transform: translateY(105vh); opacity: 0; }
+}
+
+/* Staggered Entrance */
+@keyframes authFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+#authScreen.auth-animate-in .auth-stagger {
+  opacity: 0;
+  animation: authFadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+#authScreen.auth-animate-in .auth-stagger-1 { animation-delay: 0.05s; }
+#authScreen.auth-animate-in .auth-stagger-2 { animation-delay: 0.14s; }
+#authScreen.auth-animate-in .auth-stagger-3 { animation-delay: 0.22s; }
+#authScreen.auth-animate-in .auth-stagger-4 { animation-delay: 0.30s; }
+#authScreen.auth-animate-in .auth-stagger-5 { animation-delay: 0.38s; }
+
+/* Role Pills */
+.auth-role-pill {
+  background: rgba(248, 250, 252, 0.9);
+  border-color: #dbe4f0;
+  color: #334155;
+}
+.auth-role-pill:hover {
+  border-color: #38bdf8;
+  transform: translateY(-1px);
+}
+.auth-role-pill.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.12), rgba(13, 148, 136, 0.12));
+  border-color: #0284c7;
+  color: #0c4a6e;
+  box-shadow: 0 4px 12px -4px rgba(2, 132, 199, 0.25);
+}
+
+body.dark .auth-role-pill {
+  background: rgba(15, 23, 42, 0.75);
+  border-color: #1e293b;
+  color: #cbd5e1;
+}
+body.dark .auth-role-pill:hover {
+  border-color: #38bdf8;
+}
+body.dark .auth-role-pill.active {
+  background: linear-gradient(135deg, rgba(2, 132, 199, 0.25), rgba(13, 148, 136, 0.22));
+  border-color: #38bdf8;
+  color: #f8fafc;
+  box-shadow: 0 6px 16px -4px rgba(56, 189, 248, 0.25);
+}
+
+/* Shimmer CTA Button */
+.auth-cta-btn {
+  position: relative;
+  overflow: hidden;
+}
+.auth-cta-btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 60%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transition: left 0.55s ease;
+}
+.auth-cta-btn:hover::after {
+  left: 140%;
+}
+
+.auth-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #ffffff;
+  border-radius: 9999px;
+  animation: authSpin 0.7s linear infinite;
+}
+
+@keyframes authSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Invalid Credentials Shake */
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-8px); }
+  40% { transform: translateX(8px); }
+  60% { transform: translateX(-5px); }
+  80% { transform: translateX(5px); }
+}
+
+.auth-shake {
+  animation: authShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-orb-1,
+  .auth-orb-2,
+  .auth-scanline,
+  .ecg-svg-line,
+  .ecg-scan-bar,
+  .pulse-badge-ring,
+  .heart-thump-anim,
+  #authScreen.auth-animate-in .auth-stagger,
+  .auth-shake {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  #authScreen,
+  #clinicalBootOverlay {
+    transition: none !important;
+  }
+}

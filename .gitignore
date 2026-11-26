@@ -1,0 +1,13 @@
+# Compiled Java build output
+bin/
+*.class
+
+# Auto-generated SQLite runtime database & WAL files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Logs & OS junk
+*.log
+.DS_Store
+Thumbs.db
