@@ -5,6 +5,12 @@ import com.hospital.server.HospitalWebServer;
 public class Main {
     public static void main(String[] args) {
         int port = 8080;
+        String envPort = System.getenv("PORT");
+        if (envPort != null && !envPort.isBlank()) {
+            try {
+                port = Integer.parseInt(envPort.trim());
+            } catch (NumberFormatException ignored) {}
+        }
         String webPath = "web";
         
         System.out.println("Starting Advanced Hospital Management System (MedCore OS)...");
