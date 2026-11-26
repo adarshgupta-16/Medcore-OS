@@ -1,102 +1,107 @@
-# MedCore OS – Clinical Command & Hospital Intelligence Platform (HMS 2.0)
+# MedCore OS — Multi-Specialty Hospital Command Center
 
-A high-performance, full-stack Hospital Management System engineered in **Java 21 (Zero External Dependencies)** with a modern **Healthcare SaaS Command Center** web client.
+[![Live Demo on Render](https://img.shields.io/badge/Live%20Demo-medcore--os--voyv.onrender.com-0284c7?style=for-the-badge&logo=render)](https://medcore-os-voyv.onrender.com/)
+[![Java 21+](https://img.shields.io/badge/Backend-Java%2021%2B%20HttpServer-0d9488?style=for-the-badge&logo=openjdk)](#architecture--tech-stack)
+[![SQLite JDBC](https://img.shields.io/badge/Database-SQLite%20JDBC%20(WAL%20%2B%20ACID)-059669?style=for-the-badge&logo=sqlite)](#architecture--tech-stack)
 
----
+A full-stack **Hospital Management & Clinical Operations System** built with a lightweight **Java 21+ Virtual Threads HTTP server**, **SQLite JDBC persistence**, and a **Clinical Ivory / Surgical Command Midnight (Light & Dark)** SaaS frontend featuring **15 integrated hospital modules**, an **animated clinical login portal**, real-time **Chart.js** analytics, and one-click **Docker / Render** deployment.
 
-## 📁 Decoupled Architecture (`/web`)
-
-The frontend application code is strictly separated for clean maintainability:
-* [`web/index.html`](file:///C:/Users/gupta/.gemini/antigravity/scratch/hospital-management-system/web/index.html) — High-legibility semantic HTML markup, accessible modals, and print drawers.
-* [`web/style.css`](file:///C:/Users/gupta/.gemini/antigravity/scratch/hospital-management-system/web/style.css) — Custom SaaS theme styles, Inter typography hierarchy, real-time ECG animations, and print media rules.
-* [`web/app.js`](file:///C:/Users/gupta/.gemini/antigravity/scratch/hospital-management-system/web/app.js) — Client-side state manager, real-time search, filtering, pagination, REST API communication, and toast feedback.
+> **Live Website:** https://medcore-os-voyv.onrender.com/  
+> *(Note: Hosted on Render's free tier — if the service has been idle for 15+ minutes, allow ~30–50 seconds on the first load for the container to wake up.)*
 
 ---
 
-## 🌟 Core System Modules
+## ✨ What's New & Implemented
 
-1. **Light / Dark Theme Support & Executive Visual Charts:**
-   * Pristine, modern medical white/slate interface by default with soft blue (`#0284c7`) and teal (`#0d9488`) accents.
-   * Interactive **Chart.js Visual Analytics**: 7-Day Patient Admissions vs. Discharges Line Trend and Ward Bed Capacity Distribution Donut chart.
-   * Seamless one-click toggle to Dark Command Center mode in the navigation bar.
+### 1. Clinical Boot Sequence & Animated Login Portal (`#authScreen`)
+* **Startup Boot Telemetry:** Smooth SVG Lead II ECG sweep, pulsing vitals monitor, and progress log leading cleanly into authentication (`ESC` or **Skip Intro** supported).
+* **Enterprise Split-Screen Login Gate (`POST /api/auth/login`):**
+  * Deep midnight showcase panel with animated grid, ambient orbs, scanline, compliance chips, and live-style central telemetry bus.
+  * Frosted-glass authentication card supporting **Light & Dark themes**, role selector pills, show/hide passcode toggle, facility branch selector, shake animation + inline error feedback (`401`), session persistence (`sessionStorage` / optional `localStorage`), and **Lock / Sign Out** controls in both the top header and sidebar footer.
+  * **1-Click Demo Fill (`MedCore@2026`):**
 
-2. **Global Command Palette Spotlight (<kbd>Ctrl</kbd> + <kbd>K</kbd>):**
-   * Instant universal spotlight search: press <kbd>Ctrl</kbd> + <kbd>K</kbd> anywhere or click the search bar.
-   * Search across all 12 patients, 6 physicians, pharmacy medicines, beds, and jump directly to any clinical module.
+| Clinical Role | Demo Email | Staff Badge ID | Passcode |
+| :--- | :--- | :--- | :--- |
+| **Admin Ops (`ADMIN`)** | `admin@medcore.org` | `MC-ADM-001` | `MedCore@2026` |
+| **Chief Physician (`CMO`)** | `rajesh.sharma@medcore.org` | `MC-CMO-001` | `MedCore@2026` |
+| **ICU / Triage Nurse (`NURSE`)** | `nurse.triage@medcore.org` | `MC-NUR-004` | `MedCore@2026` |
+| **Pharmacy Lead (`PHARMACIST`)** | `pharmacy@medcore.org` | `MC-RX-002` | `MedCore@2026` |
+| **Billing Lead (`BILLING`)** | `billing@medcore.org` | `MC-FIN-003` | `MedCore@2026` |
 
-3. **Hospital Pharmacy & Medicine Inventory:**
-   * Real-time stock tracking with automated **Low Stock** and **Critical Depletion** status alerts.
-   * Interactive bedside drug dispensing workflow with instant stock deduction.
-   * Restock shortcut (+50 units) and "+ Add Medication SKU" modal.
+### 2. Core Hospital Modules (15 Integrated Views)
+1. **Overview Dashboard & Global Search (<kbd>Ctrl</kbd> + <kbd>K</kbd>):** 7 live KPI cards, Quick Action menu, Spotlight search across patients, physicians, medicines, beds, and all modules, plus live Chart.js 7-day Admissions vs. Discharges & Ward Capacity graphs.
+2. **Patients Directory & EMR:** Real-time search, multi-filter (department, status, attending physician), sorting, pagination, auto-matched specialist assignment by department, validated bed editing (preventing double-booking), and **printable EMR Charts**.
+3. **Doctors & Consultations:** Interactive physician duty toggles (`Available`, `In Surgery`, `On Call`), smart patient consultation suggestions indicating which patients need a specialist, slot conflict checks, and status transitions (`SCHEDULED` → `COMPLETED` / `CANCELLED`).
+4. **Emergency Triage Engine (ESI 1–5):** Dynamic ESI priority calculation from vitals & acute symptoms, 5-tier ESI criteria cards, standing criteria notes, manual queue ordering controls, and instant doctor assignment / treatment completion.
+5. **Ward & ICU Telemetry Monitor:** Multi-parameter vitals console (HR, SpO2, BP, MAP, Temp) with Lead II ECG animation and occupied/vacant room badges.
+6. **Live Ward Beds:** 16 beds across **ICU**, **Emergency**, **General**, and **HDU** wards (`AVAILABLE`, `OCCUPIED`, `SANITIZING`, `MAINTENANCE`) with live occupancy sync.
+7. **Pharmacy & Inventory:** Stock depletion alerts (`In Stock`, `Low Stock`, `Critical`), transactional bedside dispensing, quick restock (`+50`), and new SKU creation.
+8. **Blood Bank Reserves:** 8 ABO/Rh blood group inventories with visual fill indicators, donor collection logs, and transactional cross-match request fulfillment.
+9. **Drug Safety Checker:** Bidirectional drug-drug interaction screening, duplicate-therapy alerts (`MODERATE`), and patient allergy contraindication checks (`DrugSafetyEngine`).
+10. **Billing & Checkout Gateway:** Itemized inpatient invoices (bed charges, doctor fees, meds, labs, GST), interactive **Checkout Modal** with payment method tabs & QR code generation, and printable tax invoices.
+11. **Diagnostic Labs:** Automated biomarker range evaluation detecting both low and high `PANIC_VALUE` / `CRITICAL` thresholds with printable lab reports.
+12. **Discharge Summaries:** Full clinical course, vitals, multiline medications, dietary/warning advice, and printable discharge certificates.
+13. **Reports & RFC-4180 CSV Exports:** Revenue reconciliation scorecard, in-browser CSV preview/download across datasets, and printable compliance audit reports.
+14. **Hospital White-Label Settings:** Multi-campus branch switcher & new campus creation, custom branding, GSTIN, and multi-currency formatting (`INR`, `USD`, `EUR`, `GBP`, `AED`) synced across billing and printouts.
+15. **SaaS Licensing:** Interactive tier switcher persisted to SQLite.
 
-4. **Blood Bank & Transfusion Logistics:**
-   * Live cryo-storage inventories across all 8 ABO/Rh blood groups (`A+`, `A-`, `B+`, `B-`, `O+`, `O-`, `AB+`, `AB-`) with shortage alerts.
-   * One-click Donor Collection (+1 Unit) button.
-   * Emergency cross-match requisition engine with instant dispatch fulfillment.
-
-5. **Advanced Patient Directory & Electronic Medical Records (EMR):**
-   * Multi-field real-time search (by Name, ID like `PAT-101`, Phone, Condition, Department, Doctor).
-   * Multi-criteria filters: Department, Clinical Status (`ADMITTED`, `ACTIVE`, `UNDER_TREATMENT`, `DISCHARGED`), and Attending Doctor.
-   * Sortable columns and customizable pagination.
-   * Full CRUD operations: Register Patient, Edit Demographics/Condition, Delete Record, and View Complete EMR Chart.
-   * Comprehensive EMR Chart Drawer cross-referencing all linked appointments, diagnostic lab reports, and billing history.
-
-6. **Interconnected Realistic Patient Personas:**
-   * 12 realistic patients across Cardiology, Neurology, Pulmonology, Orthopedics, Nephrology, Gastroenterology, and General Surgery.
-   * Coherent clinical relationships across admissions, doctor assignments, lab investigations, bed ward allocations, and billing invoices.
-
-7. **Doctor Directory & Appointment Scheduling:**
-   * 6 attending specialists across major clinical specialties with contact details, room numbers, and live availability.
-   * Interactive appointment scheduling with one-click status transitions (`SCHEDULED` ➔ `COMPLETED` / `CANCELLED`).
-
-8. **Smart Emergency Triage Engine (ESI 1 to 5):**
-   * Emergency Severity Index (ESI) calculator prioritizing patients dynamically based on vital signs (HR, SpO2, BP, Temperature, Pain Scale) and acute symptoms.
-
-9. **Live Bed Ward & Allocation Management:**
-   * 16 hospital beds across 4 wards: **Intensive Care Unit (ICU)**, **Emergency Trauma Bay (ER)**, **General Medical Ward**, and **High Dependency Unit (HDU)**.
-   * Live status tracking (`AVAILABLE`, `OCCUPIED`, `SANITIZING`) with instant occupancy calculations.
-
-10. **Real-Time ICU Telemetry & Vitals Monitor:**
-    * Continuous multi-parameter vital signs streaming (HR, SpO2, BP, MAP, Temperature).
-    * High-resolution animated Lead II ECG waveform visualizer.
-
-11. **Clinical Pharmacotherapy & Drug Safety Engine:**
-    * Automated contraindication screening checking CYP450 drug-drug interactions (e.g. Warfarin + NSAIDs) and patient allergy alerts.
-
-12. **Inpatient Invoicing & Financial Settlement:**
-    * Calculates stay duration, bed charges, doctor fees, medication costs, lab tests, and 5% GST.
-    * One-click **Pay & Settle** workflow updating hospital revenue in real time.
-    * Printable GST Tax Invoices formatted for standard print/PDF export.
-
-13. **Diagnostic Pathology & Laboratory Investigations:**
-    * Automated biomarker range evaluation with instant panic value detection (`PANIC_VALUE`, `CRITICAL`, `NORMAL`).
-    * Pre-configured clinical templates (Troponin-I, WBC Count, Serum Creatinine, Platelet Count).
-    * Official printable NABL-accredited diagnostic laboratory reports.
-
-14. **Discharge Summaries & Continuity Care Plans:**
-    * Comprehensive discharge certificates with clinical hospital course, discharge vitals, discharge medications (Rx), dietary advice, and emergency warning flags.
-    * Printable official discharge certificates.
-
-15. **Hospital Compliance Audit & RFC-4180 CSV Exporters:**
-    * Executive analytics scorecard with revenue reconciliation.
-    * Multi-dataset RFC-4180 CSV exporter (Billing, Patients, Pharmacy, Blood Bank, Beds, Triage) with in-browser preview and clipboard copy.
-    * Official printable Hospital Operations Compliance Certificate.
+### 3. Security & Backend Hardening
+* **Path Traversal Prevention:** Static file serving strictly enforces normalized paths under `web/` and sets `Cache-Control: no-store`.
+* **Strict HTTP Method Routing & RFC-8259 JSON Escaping:** Shared [JsonUtil.java](src/com/hospital/model/JsonUtil.java) serializer and finite-state request body parser across all endpoints (`405 Method Not Allowed` on unsupported methods).
+* **SQLite Concurrency & ACID Transactions:** `PRAGMA journal_mode=WAL`, `PRAGMA busy_timeout=5000`, `PRAGMA foreign_keys=ON`, and atomic commit/rollback transactions for pharmacy dispensing, blood bank fulfillment, and blood donations.
 
 ---
 
-## 🚀 How to Run in VS Code
+## 🛠️ Architecture & Tech Stack
 
-### Option 1: Terminal (Recommended)
-1. Open terminal (`Ctrl + \``) inside the project folder:
-   ```powershell
-   .\run.bat
-   ```
-   *(Or on PowerShell: `.\run.ps1`)*
-2. The browser will launch automatically at:
-   👉 **http://localhost:8080**
-3. Press <kbd>Ctrl</kbd> + <kbd>F5</kbd> in your browser to hard refresh and load the new styles and scripts!
+```text
+hospital-management-system/
+├── Dockerfile                          # Multi-platform Java 21 container build (Render-ready)
+├── run.bat / run.ps1                   # One-click local Windows & PowerShell launchers
+├── lib/                                # sqlite-jdbc-3.54.1.0.jar & SLF4J drivers
+├── src/com/hospital/
+│   ├── Main.java                       # Entry point with dynamic PORT env support (default 8080)
+│   ├── server/
+│   │   └── HospitalWebServer.java      # Virtual-thread HttpServer, static files & /api/* routes
+│   ├── service/
+│   │   ├── HospitalDataService.java    # Core domain orchestration & live statistics
+│   │   ├── JdbcDatabaseManager.java    # SQLite schema, seed data & ACID transactions
+│   │   ├── DrugSafetyEngine.java       # Contraindication, duplicate & allergy screening
+│   │   └── TriageEngine.java           # Emergency Severity Index (ESI 1–5) rules
+│   └── model/                          # 13 domain models + shared JsonUtil serializer
+└── web/
+    ├── index.html                      # Boot overlay, animated login portal, 15 modules & print modals
+    ├── style.css                       # Light/Dark design tokens, ECG & login animations, print rules
+    └── app.js                          # Session gate, state cache, Chart.js, QR billing & API client
+```
 
-### Option 2: Run via VS Code
-1. Open [`src/com/hospital/Main.java`](file:///C:/Users/gupta/.gemini/antigravity/scratch/hospital-management-system/src/com/hospital/Main.java).
-2. Click **Run Java** (or press <kbd>F5</kbd>).
-3. Open **http://localhost:8080** in your web browser.
+> `data/hospital.db` is automatically created and seeded with realistic sample data on first startup.
+
+---
+
+## 🚀 Run Locally
+
+### Option 1: Windows Batch / PowerShell
+```powershell
+# Command Prompt / Explorer:
+.\run.bat
+
+# Or PowerShell:
+.\run.ps1
+```
+Then open **http://localhost:8080** in your browser (press <kbd>Ctrl</kbd> + <kbd>F5</kbd> if updating from an older cached version).
+
+### Option 2: Docker (Same as Render Deployment)
+```bash
+docker build -t medcore-os .
+docker run -p 8080:8080 medcore-os
+```
+Then visit **http://localhost:8080**.
+
+### Option 3: VS Code
+Open [src/com/hospital/Main.java](src/com/hospital/Main.java) and run **Launch Hospital Server** (<kbd>F5</kbd>) using the included [.vscode/launch.json](.vscode/launch.json).
+
+---
+
+## ⚠️ Demo Scope Note
+**MedCore OS** is designed as a full-stack academic, portfolio, and interactive demonstration project. Its login endpoint uses seeded demo staff credentials and sample clinical records; before storing real-world patient data in production, replace demo auth with database-backed hashed credentials, per-route session/JWT enforcement, PostgreSQL, and HTTPS-enforced compliance controls.
